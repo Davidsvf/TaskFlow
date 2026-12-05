@@ -61,9 +61,9 @@ A regra original sobre reabrir tarefas precisa de ser fechada: definir explicita
 
 ## Questões para decisão
 
-1. Um Manager pode gerir projetos criados por outros Managers?
-2. Um Admin pode consultar e alterar todos os projetos?
-3. Quem pode eliminar tarefas?
-4. O que acontece às tarefas quando um projeto é arquivado?
-5. Uma tarefa concluída pode ser reaberta por um Member?
-6. A eliminação de utilizadores deve ser bloqueada quando existem tarefas associadas, ou deve existir desativação da conta?
+1. Um Manager pode gerir projetos criados por outros Managers? SIM
+2. Um Admin pode consultar e alterar todos os projetos? SIM
+3. Quem pode eliminar tarefas? MANAGER E ADMIN
+4. O que acontece às tarefas quando um projeto é arquivado? PERMANECEM GUARDADAS
+5. Uma tarefa concluída pode ser reaberta por um Member? NÃO
+6. A eliminação de utilizadores deve ser bloqueada quando existem tarefas associadas, ou deve existir desativação da conta? DESATIVAÇÃO DA CONTA

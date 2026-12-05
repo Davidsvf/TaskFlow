@@ -89,10 +89,22 @@ As permissões exatas por operação serão detalhadas antes da implementação 
 
 ## 7. Pontos por esclarecer
 
-- O registo público de utilizadores estará desativado no MVP? A proposta atual prevê criação pelo Admin.
+- O registo público de utilizadores estará desativado no MVP? A proposta atual prevê criação pelo Admin. 
 - Um Manager pode gerir apenas projetos que criou ou também projetos onde foi promovido?
 - Um Member pode alterar qualquer campo da tarefa atribuída ou apenas estado e progresso?
 - A eliminação de tarefas será física ou lógica (soft delete)?
 - Quais os estados finais e transições permitidas para uma tarefa?
 
-Estes pontos devem ser decididos antes de implementar as funcionalidades correspondentes.
+Um Manager não pode gerir projetos de outro Manager, mesmo que seja membro desse projeto.
+
+Um Admin pode gerir todos os projetos.
+
+Um projeto arquivado mantém as tarefas, mas fica em modo de consulta até ser reativado por um Admin.
+
+Um Member só pode alterar o estado das tarefas que lhe estão atribuídas.
+
+Um Member não pode reabrir tarefas concluídas.
+
+Um Manager autorizado ou Admin pode reabrir uma tarefa de done para in_progress.
+
+A desativação de utilizadores e a eliminação de tarefas não apagam fisicamente os registos.

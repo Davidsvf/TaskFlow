@@ -15,6 +15,8 @@
 | role | VARCHAR(20) | NOT NULL |
 | created_at | TIMESTAMPTZ | NOT NULL |
 | updated_at | TIMESTAMPTZ | NOT NULL |
+is_active BOOLEAN NOT NULL DEFAULT TRUE
+deactivated_at TIMESTAMPTZ NULL
 
 Valores de role propostos: `admin`, `manager`, `member`.
 
@@ -29,6 +31,7 @@ Valores de role propostos: `admin`, `manager`, `member`.
 | status | VARCHAR(20) | NOT NULL |
 | created_at | TIMESTAMPTZ | NOT NULL |
 | updated_at | TIMESTAMPTZ | NOT NULL |
+archived_at TIMESTAMPTZ NULL
 
 Estados propostos: `active`, `archived`.
 
@@ -56,6 +59,7 @@ Chave primária composta: `(project_id, user_id)`.
 | due_date | TIMESTAMPTZ | opcional |
 | created_at | TIMESTAMPTZ | NOT NULL |
 | updated_at | TIMESTAMPTZ | NOT NULL |
+deleted_at TIMESTAMPTZ NULL
 
 Estados propostos: `todo`, `in_progress`, `done`. Prioridades: `low`, `medium`, `high`.
 
