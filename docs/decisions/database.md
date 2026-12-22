@@ -41,6 +41,7 @@ Estados propostos: `active`, `archived`.
 |---|---|---|
 | project_id | UUID | PK composta, FK |
 | user_id | UUID | PK composta, FK |
+role 'manager' 'member'
 | joined_at | TIMESTAMPTZ | NOT NULL |
 
 Chave primária composta: `(project_id, user_id)`.
