@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 	"time"
-	"uuid"
 
 	"taskflow/internal/model"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -23,6 +23,10 @@ func NewRefreshTokenRepository(db *pgxpool.Pool) *RefreshTokenRepository {
 }
 
 func (r *RefreshTokenRepository) Create(ctx context.Context, rt *model.RefreshToken) error {
+	if rt == nil || rt.ID == uuid.Nil {
+		return ErrRefreshTokenNotFound
+	}
+
 	query := `INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at, revoked_at, created_at) VALUES ($1, $2, $3, $4, $5, $6)`
 	_, err := r.db.Exec(ctx, query, rt.ID, rt.UserID, rt.TokenHash, rt.ExpiresAt, rt.RevokedAt, rt.CreatedAt)
 	return err

@@ -45,7 +45,7 @@ func (p *ProjectRepository) Create(ctx context.Context, project *model.Project) 
 func (p *ProjectRepository) GetByID(ctx context.Context, id uuid.UUID) (*model.Project, error) {
 
 	if id == uuid.Nil {
-		return nil, ErrProjectNotFound
+		return nil, ErrProjectInvalid
 	}
 
 	query := `SELECT id, name, description, created_by, status, created_at, updated_at, archived_at FROM projects WHERE id = $1`
@@ -70,6 +70,40 @@ func (p *ProjectRepository) ListByOwner(ctx context.Context, ownerID uuid.UUID) 
 
 	query := `SELECT id, name, description, created_by, status, created_at, updated_at, archived_at FROM projects WHERE created_by = $1 ORDER BY created_at DESC`
 	rows, err := p.db.Query(ctx, query, ownerID)
+
+	if err != nil {
+		return nil, fmt.Errorf("erro ao listar projetos: %w", err)
+	}
+	defer rows.Close()
+
+	projects := make([]*model.Project, 0)
+	for rows.Next() {
+		project := &model.Project{}
+
+		err := rows.Scan(&project.ID, &project.Name, &project.Description, &project.CreatedBy, &project.Status, &project.CreatedAt, &project.UpdatedAt, &project.ArchivedAt)
+
+		if err != nil {
+			return nil, fmt.Errorf("erro ao ler projeto na listagem: %w", err)
+		}
+
+		projects = append(projects, project)
+	}
+
+	err = rows.Err()
+	if err != nil {
+		return nil, fmt.Errorf("erro ao iterar projetos: %w", err)
+	}
+
+	return projects, nil
+}
+
+func (p *ProjectRepository) ListByStatus(ctx context.Context, status *model.ProjectStatus) ([]*model.Project, error) {
+	if status == nil {
+		return nil, ErrProjectInvalid
+	}
+
+	query := `SELECT id, name, description, created_by, status, created_at, updated_at, archived_at FROM projects WHERE status = $1 ORDER BY created_at DESC`
+	rows, err := p.db.Query(ctx, query, status)
 
 	if err != nil {
 		return nil, fmt.Errorf("erro ao listar projetos: %w", err)

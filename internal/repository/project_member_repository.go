@@ -43,7 +43,7 @@ func (pm *ProjectMemberRepository) Add(ctx context.Context, projectMember *model
 
 func (pm *ProjectMemberRepository) ListByProject(ctx context.Context, projectID uuid.UUID) ([]*model.ProjectMember, error) {
 	if projectID == uuid.Nil {
-		return nil, ErrProjectMemberNotFound
+		return nil, ErrProjectMemberInvalid
 	}
 
 	query := `SELECT * FROM project_members WHERE project_id = $1 ORDER BY joined_at ASC`
@@ -78,7 +78,7 @@ func (pm *ProjectMemberRepository) ListByProject(ctx context.Context, projectID 
 
 func (pm *ProjectMemberRepository) ListByMember(ctx context.Context, userID uuid.UUID) ([]*model.ProjectMember, error) {
 	if userID == uuid.Nil {
-		return nil, ErrProjectMemberNotFound
+		return nil, ErrProjectMemberInvalid
 	}
 
 	query := `SELECT * FROM project_members WHERE user_id = $1 ORDER BY joined_at ASC`
